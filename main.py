@@ -11,6 +11,9 @@ reminder that ever worked. The password is not the setup, it is
 the mechanism.
 """
 
+from pathlib import Path
+
+
 LINE = (
     "My landlord changes the Wi-Fi password on the 1st of every month, "
     "and it's the only rent reminder that ever worked."
@@ -33,8 +36,10 @@ def validate(line: str) -> None:
 
 def main() -> None:
     validate(LINE)
-    with open(OUTPUT_PATH, "w", encoding="utf-8", newline="") as f:
-        f.write(LINE)
+    parts = LINE.split(", ")
+    assert len(parts) == 2, "line must split into exactly 2 comma-separated parts"
+    assert all(part for part in parts), "each comma-separated part must be non-empty"
+    Path(OUTPUT_PATH).write_bytes(LINE.encode("utf-8"))
 
 
 if __name__ == "__main__":
